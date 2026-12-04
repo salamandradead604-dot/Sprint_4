@@ -12,69 +12,97 @@ public class OrderFormPage {
 
     private WebDriver driver;
 
-    public OrderFormPage(WebDriver driver) {
-        this.driver = driver;
-    }
+    // Заголовок страницы
+    private By orderFormHeader = By.xpath(".//*[contains(@class, 'Order_Header')]");
 
-    // Заголовок страницы "Для кого самокат"
-    private By orderFormHeader = By.xpath(".//*[contains(@class, 'Order_Header') and text() = 'Для кого самокат']");
-
-    // Поле ввода "Имя"
+    // Поля ввода
     private By nameField = By.xpath(".//input[contains(@placeholder, 'Имя')]");
-    // Поле ввода "Фамилия"
     private By surnameField = By.xpath(".//input[contains(@placeholder, 'Фамилия')]");
-    // Поле ввода "Адрес"
     private By addressField = By.xpath(".//input[contains(@placeholder, 'Адрес')]");
-    // Поле ввода "Станция метро"
     private By metroField = By.xpath(".//input[contains(@placeholder, 'Станция метро')]");
-    // Поле ввода "Телефон"
     private By phoneField = By.xpath(".//input[contains(@placeholder, 'Телефон')]");
 
     // Кнопка "Далее"
     private By nextButton = By.xpath(".//button[text() = 'Далее']");
-    // Пункт выпадающего списка "Станция метро"
+
+    // Пункт выпадающего списка "Станция метро" (пока не используем)
     private By selectMetroOption = By.xpath(".//button[contains(@class, 'Order_SelectOption')]");
 
-    // Ожидание загрузки заголовка формы "Для кого самокат"
+    // Локатор кнопки «Понятно» на баннере куки
+    private By cookieAcceptButton = By.cssSelector(".App_CookieText__1sbqp button");
+
+    public OrderFormPage(WebDriver driver) {
+        this.driver = driver;
+    }
+
     public void waitForLoadFormHeader() {
-        new WebDriverWait(driver, Duration.ofSeconds(3))
+        new WebDriverWait(driver, Duration.ofSeconds(15))
                 .until(ExpectedConditions.visibilityOf(driver.findElement(orderFormHeader)));
     }
 
-    // Ввод значения в поле "Имя"
     public void setName(String name) {
         driver.findElement(nameField).sendKeys(name);
     }
 
-    // Ввод значения в поле "Фамилия"
     public void setSurname(String surname) {
         driver.findElement(surnameField).sendKeys(surname);
     }
 
-    // Ввод значения в поле "Адрес"
     public void setAddress(String address) {
         driver.findElement(addressField).sendKeys(address);
     }
 
-    // Ввод названия станции метро и её выбор в выпадающем списке
-    public void chooseMetroStation(String metroStation) {
-        driver.findElement(metroField).sendKeys(metroStation);
-        WebElement metroOption = driver.findElement(selectMetroOption);
-        new WebDriverWait(driver, Duration.ofSeconds(3)).until(ExpectedConditions.visibilityOf(metroOption));
-        metroOption.click();
+    public void closeCookieBannerIfPresent() {
+        try {
+            By bannerContainer = By.cssSelector(".App_CookieText__1sbqp");
+
+            // Проверяем, есть ли баннер на странице
+            if (driver.findElements(bannerContainer).isEmpty()) {
+                return; // Баннера нет — ничего не делаем
+            }
+
+            // Ждём кнопку внутри баннера
+            WebElement bannerButton = new WebDriverWait(driver, Duration.ofSeconds(10))
+                    .until(ExpectedConditions.elementToBeClickable(cookieAcceptButton));
+
+            bannerButton.click();
+
+            // Ждём, пока баннер исчезнет
+            new WebDriverWait(driver, Duration.ofSeconds(3))
+                    .until(ExpectedConditions.invisibilityOfElementLocated(bannerContainer));
+        } catch (Exception e) {
+            throw new RuntimeException("Не удалось закрыть баннер куки: " + e.getMessage(), e);
+        }
     }
 
-    // Ввод значения в поле "Телефон"
+    public void chooseMetroStation(String metroStationName) {
+        closeCookieBannerIfPresent();
+
+        WebElement metroInput = driver.findElement(metroField);
+        metroInput.click();
+
+        By dropdownList = By.cssSelector(".select-search__select");
+        new WebDriverWait(driver, Duration.ofSeconds(15))
+                .until(ExpectedConditions.visibilityOfElementLocated(dropdownList));
+
+        By stationButtonLocator = By.xpath(String.format(
+                "//button[contains(@class, 'Order_SelectOption__82bhS') and .//div[contains(@class, 'Order_Text__2broi') and normalize-space(text())='%s']]",
+                metroStationName
+        ));
+
+        WebElement stationButton = new WebDriverWait(driver, Duration.ofSeconds(15))
+                .until(ExpectedConditions.elementToBeClickable(stationButtonLocator));
+        stationButton.click();
+    }
+
     public void setPhone(String phone) {
         driver.findElement(phoneField).sendKeys(phone);
     }
 
-    // Клик по кнопке "Далее"
     public void clickNext() {
         driver.findElement(nextButton).click();
     }
 
-    // Объединение методов: ожидание загрузки и заполнение всех полей формы
     public void fillOrderForm(String name, String surname, String address, String metroStation, String phone) {
         waitForLoadFormHeader();
         setName(name);
@@ -82,5 +110,6 @@ public class OrderFormPage {
         setAddress(address);
         chooseMetroStation(metroStation);
         setPhone(phone);
+        clickNext();
     }
 }
