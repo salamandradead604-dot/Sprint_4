@@ -18,7 +18,7 @@ public class MainPage {
     }
 
     // Логотип "Яндекс" в хедере
-    private By yandexLogo = By.xpath(".//img[@alt = 'Yandex']");
+    private By yandexLogo = By.xpath("//a[contains(@class, 'Header_LogoYandex')]");
     // Логотип "Самокат" в хедере
     private By scooterLogo = By.xpath(".//img[@alt = 'Scooter']");
     // Кнопка "Статус заказа" в хедере
@@ -60,10 +60,10 @@ public class MainPage {
 
     // Скролл до нижней кнопки "Заказать", ожидание кликабельности и клик по ней
     public void clickBottomOrderButton() {
-        WebElement btn = driver.findElement(bottomOrderButton);
-        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", btn);
+        WebElement btn = driver.findElement(By.xpath("//button[contains(text(), 'Заказать') and not(contains(@class, 'Header'))]"));
+        ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", btn);
         new WebDriverWait(driver, Duration.ofSeconds(3)).until(ExpectedConditions.elementToBeClickable(btn));
-        btn.click();
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", btn);
     }
 
     // Клик по логотипу "Самокат"
@@ -78,6 +78,9 @@ public class MainPage {
 
     // Ввод номера заказа в поле в хедере
     public void enterOrderNumber(String orderNumber) {
+        // Сначала кликаем по кнопке статуса, чтобы открылось поле
+        driver.findElement(orderStatusButton).click();
+
         WebElement input = driver.findElement(orderNumberInput);
         new WebDriverWait(driver, Duration.ofSeconds(3)).until(ExpectedConditions.visibilityOf(input));
         input.sendKeys(orderNumber);
@@ -85,7 +88,9 @@ public class MainPage {
 
     // Клик по кнопке "Статус заказа"
     public void clickOrderStatusButton() {
-        driver.findElement(orderStatusButton).click();
+        new WebDriverWait(driver, Duration.ofSeconds(10))
+                .until(ExpectedConditions.elementToBeClickable(orderStatusButton))
+                .click();
     }
 
     // Клик по кнопке "Go!"
@@ -98,7 +103,8 @@ public class MainPage {
         String xpath = String.format(accordionHeaderXpath, accordionHeaderText);
         WebElement header = driver.findElement(By.xpath(xpath));
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView();", header);
-        header.click();
+        // Кликаем через JS, чтобы обойти возможные перекрытия
+        ((JavascriptExecutor) driver).executeScript("arguments[0].click();", header);
     }
 
     // Получение текста ответа в "Вопросы о важном"

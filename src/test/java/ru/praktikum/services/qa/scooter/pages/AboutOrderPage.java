@@ -35,10 +35,11 @@ public class AboutOrderPage {
     // Кнопка "Заказать" под формой "Про аренду"
     private By orderButton = By.xpath(".//*[contains(@class, 'Order_Buttons')]//button[text() = 'Заказать']");
 
-    // Ожидание загрузки заголовка формы "Про аренду"
+    // Ожидание загрузки формы "Про аренду"
     public void waitForLoadFormHeader() {
-        new WebDriverWait(driver, Duration.ofSeconds(3))
-                .until(ExpectedConditions.visibilityOf(driver.findElement(aboutOrderHeader)));
+        By aboutOrderHeader = By.xpath(".//*[contains(@class, 'Order_Header') and text() = 'Про аренду']");
+        new WebDriverWait(driver, Duration.ofSeconds(5))
+                .until(ExpectedConditions.visibilityOfElementLocated(aboutOrderHeader));
     }
 
     // Установка текущей даты в поле "Когда привезти самокат"

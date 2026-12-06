@@ -1,6 +1,9 @@
 package ru.praktikum.services.qa.scooter.pages;
 
+import java.time.Duration;
 import org.openqa.selenium.WebDriver;
+import org.openqa.selenium.support.ui.ExpectedConditions;
+import org.openqa.selenium.support.ui.WebDriverWait;
 
 public class ExternalPage {
 
@@ -12,8 +15,17 @@ public class ExternalPage {
 
     // Переход в новое окно
     public void switchToNewWindow() {
-        Object[] windowHandles = driver.getWindowHandles().toArray();
-        driver.switchTo().window((String) windowHandles[1]);
+        String originalWindow = driver.getWindowHandle();
+        // Ждём, пока появится второе окно
+        new WebDriverWait(driver, Duration.ofSeconds(5))
+                .until(ExpectedConditions.numberOfWindowsToBe(2));
+
+        for (String windowHandle : driver.getWindowHandles()) {
+            if (!originalWindow.equals(windowHandle)) {
+                driver.switchTo().window(windowHandle);
+                break;
+            }
+        }
     }
 
     // Получение URL страницы
