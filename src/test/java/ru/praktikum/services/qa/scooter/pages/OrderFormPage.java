@@ -62,9 +62,16 @@ public class OrderFormPage {
         driver.findElement(phoneField).sendKeys(phone);
     }
 
+    // Ввод названия станции метро и её выбор в выпадающем списке
     public void chooseMetroStation(String metroStation) {
-        driver.findElement(metroField).sendKeys(metroStation);
-        WebElement metroOption = new WebDriverWait(driver, Duration.ofSeconds(5))
+        WebElement metroInput = driver.findElement(metroField);
+
+        // Клик по полю, чтобы список открылся (важно после скролла)
+        metroInput.click();
+        metroInput.sendKeys(metroStation);
+
+        // Ждем до 10 секунд (иногда список грузится дольше)
+        WebElement metroOption = new WebDriverWait(driver, Duration.ofSeconds(10))
                 .until(ExpectedConditions.visibilityOfElementLocated(selectMetroOption));
         metroOption.click();
     }
