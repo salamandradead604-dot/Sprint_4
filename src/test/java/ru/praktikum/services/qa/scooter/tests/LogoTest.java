@@ -10,6 +10,7 @@ public class LogoTest extends BaseTest {
     @Test
     public void checkScooterLogo() {
         MainPage mainPage = new MainPage(driver);
+        mainPage.open();
         mainPage.clickTopOrderButton(); // Уходим со страницы, чтобы проверить возврат
         mainPage.clickScooterLogo();
         Assert.assertEquals("Не перешли на главную страницу",
@@ -19,6 +20,7 @@ public class LogoTest extends BaseTest {
     @Test
     public void checkYandexLogo() {
         MainPage mainPage = new MainPage(driver);
+        mainPage.open();
         mainPage.clickYandexLogo();
 
         ExternalPage externalPage = new ExternalPage(driver);

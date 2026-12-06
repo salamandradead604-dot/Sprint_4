@@ -10,6 +10,7 @@ public class OrderStatusTest extends BaseTest {
     @Test
     public void checkWrongOrderNumber() {
         MainPage mainPage = new MainPage(driver);
+        mainPage.open();
         mainPage.enterOrderNumber("000000");
         mainPage.clickGoButton();
 

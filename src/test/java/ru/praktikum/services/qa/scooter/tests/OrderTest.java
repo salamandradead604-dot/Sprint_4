@@ -34,6 +34,7 @@ public class OrderTest extends BaseTest {
     public void orderScooterFromHeaderPositiveTest() {
         // Точка входа 1: Кнопка "Заказать" в хедере
         MainPage mainPage = new MainPage(driver);
+        mainPage.open();
         mainPage.clickTopOrderButton();
 
         // Заполняем первую форму
@@ -63,6 +64,7 @@ public class OrderTest extends BaseTest {
     public void orderScooterFromBottomPositiveTest() {
         // Точка входа 2: Кнопка "Заказать" внизу страницы
         MainPage mainPage = new MainPage(driver);
+        mainPage.open();
         mainPage.clickBottomOrderButton();
 
         // Заполняем первую форму

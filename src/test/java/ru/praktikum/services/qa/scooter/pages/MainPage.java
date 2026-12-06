@@ -39,6 +39,24 @@ public class MainPage {
     private String accordionHeaderXpath = ".//*[@class = 'accordion__button' and contains(text(), '%s')]";
     // Шаблон для текста ответа в разделе "Вопросы о важном"
     private String accordionContentXpath = ".//*[@class = 'accordion__item' and " + accordionHeaderXpath + "]//p";
+    // Кнопка "Принять" в баннере куки
+    private By acceptCookieButton = By.xpath("//button[contains(text(), 'Принять') or contains(text(), 'Хорошо')]");
+
+    // Открытие главной страницы с закрытием баннера куки
+    public void open() {
+        driver.get("https://qa-scooter.praktikum-services.ru/");
+        closeCookieBannerIfPresent();
+    }
+
+    // Закрытие баннера куки через JS (чтобы не мешал)
+    public void closeCookieBannerIfPresent() {
+        try {
+            WebElement btn = driver.findElement(acceptCookieButton);
+            ((JavascriptExecutor) driver).executeScript("arguments[0].click();", btn);
+        } catch (Exception e) {
+            // Баннера нет, ничего не делаем
+        }
+    }
 
     // Открытие главной страницы
     public void openMainPage(String url) {

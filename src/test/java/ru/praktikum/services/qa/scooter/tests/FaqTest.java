@@ -27,6 +27,7 @@ public class FaqTest extends BaseTest {
     @Test
     public void checkDropDownContentTest() {
         MainPage mainPage = new MainPage(driver);
+        mainPage.open();
         // Скролл и клик по заголовку вопроса
         mainPage.scrollToFaqAndClick(accordionHeader);
         // Получение текста ответа
