@@ -76,7 +76,6 @@ public class MainPage {
         btn.click();
     }
 
-    // Скролл до нижней кнопки "Заказать", ожидание кликабельности и клик по ней
     public void clickBottomOrderButton() {
         WebElement btn = driver.findElement(By.xpath("//button[contains(text(), 'Заказать') and not(contains(@class, 'Header'))]"));
         ((JavascriptExecutor) driver).executeScript("arguments[0].scrollIntoView({block: 'center'});", btn);
@@ -131,5 +130,9 @@ public class MainPage {
         WebElement content = driver.findElement(By.xpath(xpath));
         new WebDriverWait(driver, Duration.ofSeconds(3)).until(ExpectedConditions.visibilityOf(content));
         return content.getText();
+    }
+    // Получение текущего URL страницы
+    public String getCurrentUrl() {
+        return driver.getCurrentUrl();
     }
 }

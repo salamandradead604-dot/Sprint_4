@@ -37,7 +37,6 @@ public class AboutOrderPage {
 
     // Ожидание загрузки формы "Про аренду"
     public void waitForLoadFormHeader() {
-        By aboutOrderHeader = By.xpath(".//*[contains(@class, 'Order_Header') and text() = 'Про аренду']");
         new WebDriverWait(driver, Duration.ofSeconds(5))
                 .until(ExpectedConditions.visibilityOfElementLocated(aboutOrderHeader));
     }

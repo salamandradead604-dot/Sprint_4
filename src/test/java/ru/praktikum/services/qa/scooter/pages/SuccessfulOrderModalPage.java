@@ -20,20 +20,19 @@ public class SuccessfulOrderModalPage {
     // Текст с номером заказа
     private By successfulOrderText = By.xpath(".//*[contains(text(), 'Номер заказа')]");
 
-    // Ожидание загрузки заголовка модального окна
-    public void waitForLoadModalPageHeader() {
-        new WebDriverWait(driver, Duration.ofSeconds(3))
-                .until(ExpectedConditions.visibilityOf(driver.findElement(successfulOrderHeader)));
+    // Проверка, появилось ли окно успешного оформления заказа
+    public boolean isSuccessfulOrderModalVisible() {
+        try {
+            new WebDriverWait(driver, Duration.ofSeconds(5))
+                    .until(ExpectedConditions.visibilityOfElementLocated(successfulOrderHeader));
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
     }
 
-    // Получение текста модального окна
+    // Получение текста модального окна (если понадобится в будущем)
     public String getSuccessfulOrderText() {
         return driver.findElement(successfulOrderText).getText();
-    }
-
-    // Ожидание загрузки и получение текста
-    public String waitForLoadAndGetSuccessfulText() {
-        waitForLoadModalPageHeader();
-        return getSuccessfulOrderText();
     }
 }

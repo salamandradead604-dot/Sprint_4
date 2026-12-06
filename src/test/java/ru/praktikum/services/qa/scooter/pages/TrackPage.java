@@ -1,6 +1,5 @@
 package ru.praktikum.services.qa.scooter.pages;
 
-import org.junit.Assert;
 import org.openqa.selenium.By;
 import org.openqa.selenium.WebDriver;
 import org.openqa.selenium.support.ui.ExpectedConditions;
@@ -19,10 +18,15 @@ public class TrackPage {
     // Изображение с текстом "Такого заказа нет"
     private By orderNotFoundImg = By.xpath(".//img[@alt = 'Not found']");
 
-    // Проверка отображения изображения с текстом "Такого заказа нет"
-    public void checkIsVisibleOrderNotFound() {
-        new WebDriverWait(driver, Duration.ofSeconds(3)).until(ExpectedConditions.visibilityOf(driver.findElement(orderNotFoundImg)));
-        Assert.assertTrue(driver.findElement(orderNotFoundImg).isDisplayed());
+    // Проверка отображения изображения "Такого заказа нет" (возвращает true/false)
+    public boolean isOrderNotFoundVisible() {
+        try {
+            new WebDriverWait(driver, Duration.ofSeconds(5))
+                    .until(ExpectedConditions.visibilityOfElementLocated(orderNotFoundImg));
+            return true;
+        } catch (Exception e) {
+            return false;
+        }
     }
 
     // Получение URL страницы

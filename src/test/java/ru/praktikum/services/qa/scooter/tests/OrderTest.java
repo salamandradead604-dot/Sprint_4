@@ -53,11 +53,8 @@ public class OrderTest extends BaseTest {
 
         // Проверяем успешное оформление
         SuccessfulOrderModalPage successModal = new SuccessfulOrderModalPage(driver);
-        successModal.waitForLoadModalPageHeader();
-
-        // Тут мы проверяем, что модалка с успехом появилась (это ожидаемое поведение, но помним про баг в Chrome)
         Assert.assertTrue("Не появилось окно успешного оформления заказа",
-                driver.findElement(org.openqa.selenium.By.xpath(".//*[text() = 'Заказ оформлен']")).isDisplayed());
+                successModal.isSuccessfulOrderModalVisible());
     }
 
     @Test
@@ -83,9 +80,7 @@ public class OrderTest extends BaseTest {
 
         // Проверяем успешное оформление
         SuccessfulOrderModalPage successModal = new SuccessfulOrderModalPage(driver);
-        successModal.waitForLoadModalPageHeader();
-
         Assert.assertTrue("Не появилось окно успешного оформления заказа",
-                driver.findElement(org.openqa.selenium.By.xpath(".//*[text() = 'Заказ оформлен']")).isDisplayed());
+                successModal.isSuccessfulOrderModalVisible());
     }
 }

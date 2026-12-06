@@ -15,7 +15,11 @@ public class OrderStatusTest extends BaseTest {
         mainPage.clickGoButton();
 
         TrackPage trackPage = new TrackPage(driver);
-        trackPage.checkIsVisibleOrderNotFound();
-        Assert.assertTrue(trackPage.getPageUrl().contains("/track?t=000000"));
+
+        // Проверка, что мы на нужной странице
+        Assert.assertTrue("URL не содержит трек-номер", trackPage.getPageUrl().contains("/track?t=000000"));
+
+        // Проверка, что появилась заглушка "Такого заказа нет"
+        Assert.assertTrue("Не отобразилось сообщение 'Такого заказа нет'", trackPage.isOrderNotFoundVisible());
     }
 }

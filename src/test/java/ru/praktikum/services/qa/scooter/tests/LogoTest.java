@@ -13,8 +13,10 @@ public class LogoTest extends BaseTest {
         mainPage.open();
         mainPage.clickTopOrderButton(); // Уходим со страницы, чтобы проверить возврат
         mainPage.clickScooterLogo();
+
+        // Теперь используем метод из Page Object, а не driver напрямую
         Assert.assertEquals("Не перешли на главную страницу",
-                "https://qa-scooter.praktikum-services.ru/", driver.getCurrentUrl());
+                "https://qa-scooter.praktikum-services.ru/", mainPage.getCurrentUrl());
     }
 
     @Test

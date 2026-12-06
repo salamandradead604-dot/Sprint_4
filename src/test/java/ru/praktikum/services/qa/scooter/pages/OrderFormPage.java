@@ -38,8 +38,8 @@ public class OrderFormPage {
 
     // Ожидание загрузки заголовка формы "Для кого самокат"
     public void waitForLoadFormHeader() {
-        new WebDriverWait(driver, Duration.ofSeconds(3))
-                .until(ExpectedConditions.visibilityOf(driver.findElement(orderFormHeader)));
+        new WebDriverWait(driver, Duration.ofSeconds(5))
+                .until(ExpectedConditions.visibilityOfElementLocated(orderFormHeader));
     }
 
     // Ввод значения в поле "Имя"
@@ -62,16 +62,10 @@ public class OrderFormPage {
         driver.findElement(phoneField).sendKeys(phone);
     }
 
-    // Ввод названия станции метро и её выбор в выпадающем списке
     public void chooseMetroStation(String metroStation) {
-        // 1. Вводим текст
         driver.findElement(metroField).sendKeys(metroStation);
-
-        // 2. Ждем, пока появится ПЕРВАЯ кнопка из выпадающего списка (исправление бага репозитория)
         WebElement metroOption = new WebDriverWait(driver, Duration.ofSeconds(5))
                 .until(ExpectedConditions.visibilityOfElementLocated(selectMetroOption));
-
-        // 3. Кликаем по ней
         metroOption.click();
     }
 
